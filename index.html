@@ -92,3 +92,34 @@ body{font-family:Arial,sans-serif;background:#f0f4ff;min-height:100vh}
 <div id="liveChatLog" class="space-y-2 max-h-72 overflow-y-auto"><p class="text-xs text-slate-400">Mic dabaa kar baatcheet shuru karein...</p></div></div>
 </section>
 </main>
+<script>
+const LANGUAGES=[
+{code:'sat',name:'Santhali (संताली)',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'hoc',name:'Ho (हो)',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'unr',name:'Mundari (मुंडारी)',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'kru',name:'Kurukh / Oraon',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'nag',name:'Nagpuri / Sadri',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'khr',name:'Khortha',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'kur',name:'Kurmali',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'kha',name:'Kharia',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'gon',name:'Gondi',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
+{code:'hi',name:'Hindi (हिन्दी)',group:'Indian',speech:'hi-IN',apiCode:'hi'},
+{code:'en',name:'English',group:'Indian',speech:'en-IN',apiCode:'en'},
+{code:'bn',name:'Bengali',group:'Indian',speech:'bn-IN',apiCode:'bn'},
+{code:'or',name:'Odia (ଓଡ଼ିଆ)',group:'Indian',speech:'or-IN',apiCode:'or'},
+{code:'bho',name:'Bhojpuri',group:'Indian',speech:'hi-IN',apiCode:'bho'},
+{code:'mr',name:'Marathi',group:'Indian',speech:'mr-IN',apiCode:'mr'},
+{code:'ta',name:'Tamil',group:'Indian',speech:'ta-IN',apiCode:'ta'},
+{code:'te',name:'Telugu',group:'Indian',speech:'te-IN',apiCode:'te'}
+];
+const TRIBAL=[
+{hi:"जोहार! आप कैसे हैं?",en:"Johar! How are you?",sat:{text:"जोहार! आम चेद् लेका मेनामा?",pron:"Johar! Aam ched leka menama?"},hoc:{text:"जोहार! आम चिलका मेनामा?",pron:"Johar! Aam chilka menama?"},unr:{text:"जोहार! आम चिलका मेनाया?",pron:"Johar! Aam chilka menaya?"},kru:{text:"जोहार! नीन एकासे रअदय?",pron:"Johar! Neen ekase raaday?"},nag:{text:"जोहार! रउरे कइसन अही?",pron:"Johar! Raure kaisan ahi?"},khr:{text:"जोहार! तोय कइसन ही?",pron:"Johar! Toy kaisan hi?"},kur:{text:"जोहार! तोय केसन आहीस?",pron:"Johar! Toy kesan aahis?"},kha:{text:"जोहार! आम इकड़ मेनाम?",pron:"Johar! Aam ikad menam?"},gon:{text:"सेवा जोहार! निमा बहान आंदिर?",pron:"Seva Johar! Nima bahan aandir?"}},
+{hi:"मैं ठीक हूँ, धन्यवाद।",en:"I am fine, thank you.",sat:{text:"इञ् नापाय गे मेनाञा, जोहार।",pron:"Inj napay ge menanja"},hoc:{text:"अञ् बुगिन गे मेनाञा, जोहार।",pron:"Anj bugin ge menanja"},unr:{text:"अञ् बुगिन गे मेनाञा, जोहार।",pron:"Anj bugin ge menanja"},nag:{text:"मोंय बेस अहीं, धन्यवाद।",pron:"Moy bes ahin"},khr:{text:"हाम बेस ही, धन्यवाद।",pron:"Haam bes hi"},kur:{text:"हाम बेस आही, धन्यवाद।",pron:"Haam bes aahi"},gon:{text:"नन्ना बेस आंदान, जोहार।",pron:"Nanna bes aandaan"}},
+{hi:"आपका नाम क्या है?",en:"What is your name?",sat:{text:"आमाक् ञुतुम दो चेद् काना?",pron:"Aamak nyutum do ched kana?"},hoc:{text:"आमाः नुतुम चनाः तना?",pron:"Aamah nutum chanah tana?"},unr:{text:"आमाः नुतुम चना तना?",pron:"Aamah nutum chana tana?"},nag:{text:"राउर नाव का हके?",pron:"Raur naav ka hake?"},khr:{text:"तोर नाम की लागे?",pron:"Tor naam ki laage?"},kur:{text:"तोर नाम किना हके?",pron:"Tor naam kina hake?"}},
+{hi:"पानी दीजिए।",en:"Please give water.",sat:{text:"दाक् इमाञ मे।",pron:"Daak imanj me."},hoc:{text:"दाः इमाञ मे।",pron:"Daah imanj me."},unr:{text:"दाः ओमाञ मे।",pron:"Daah omanj me."},nag:{text:"पानी देऊ।",pron:"Paani deu."},khr:{text:"पानी दे।",pron:"Paani de."},gon:{text:"येर सिम।",pron:"Yer sim."}},
+{hi:"खाना खा लिए?",en:"Have you eaten food?",sat:{text:"दाका जोम केदाम?",pron:"Daka jom kedam?"},hoc:{text:"मंडी जोम केदाम?",pron:"Mandi jom kedam?"},unr:{text:"मंडी जोम केदाम?",pron:"Mandi jom kedam?"},nag:{text:"भात खाय लेली?",pron:"Bhaat khaay leli?"},gon:{text:"गाटो तिंतीर?",pron:"Gaato tintir?"}},
+{hi:"मुझे मदद चाहिए।",en:"I need help.",sat:{text:"इञ् गोड़ोञ् खोजोक् काना।",pron:"Inj godonj khojok kana."},hoc:{text:"अञ् देंगाञ् नमे तना।",pron:"Anj denganj name tana."},nag:{text:"मोके मदद चाही।",pron:"Moke madad chaahi."},gon:{text:"नाकु मदद कावाले।",pron:"Naaku madad kaavaale."}},
+{hi:"फिर मिलेंगे।",en:"See you again.",sat:{text:"आरो बोन् ञापामोआ।",pron:"Aaro bon nyapamoa."},hoc:{text:"ओड़ोः बु ञपमोआ।",pron:"Odoh bu nyapamoa."},nag:{text:"फिन भेंट होवी।",pron:"Phin bhent hovi."},gon:{text:"मरला कलुसकामो।",pron:"Marla kaluskaamo."}}
+];
+const QUICK={aadivasi:["जोहार! आप कैसे हैं?","मैं ठीक हूँ, धन्यवाद।","आपका नाम क्या है?","पानी दीजिए।","खाना खा लिए?","मुझे मदद चाहिए।"],daily:["नमस्ते, आप कैसे हैं?","मुझे यह समझ नहीं आया।","कृपया धीरे बोलिए।","मुझे मदद चाहिए।","बहुत-बहुत धन्यवाद।","फिर मिलेंगे।"],travel:["यह रास्ता कहाँ जाता है?","बाज़ार कितनी दूर है?","इसका दाम कितना है?","मुझे काम की तलाश है।","अस्पताल कहाँ है?","यहाँ रुकिए।"]};
+function populateSelect(el,def){el.innerHTML
