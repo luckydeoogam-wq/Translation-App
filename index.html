@@ -1,32 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhasha Setu - Lucky</title>
-<style>body{font-family:Arial;background:#f0f4ff;text-align:center}header{background:#1a73e8;color:#fff;padding:15px}.box{background:#fff;margin:12px;padding:15px;border-radius:15px;text-align:left}select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc}button{width:100%;padding:13px;border:0;border-radius:10px;background:#1a73e8;color:#fff;margin-top:6px}</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bhasha Setu - Aadivasi + Live</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f4ff;min-height:100vh}
+.glass-card{background:#fff;border:1px solid #e2e8f0;box-shadow:0 12px 32px -8px rgba(0,0,0,.08)}
+.mic-active{animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 14px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+</style>
 </head>
-<body>
-<header><h2>🌍 BHASHA SETU</h2><p>Hindi • English • Santali • Odia</p></header>
-<div class="box">
-<select id="from"><option value="hi">Hindi</option><option value="en">English</option></select>
-<textarea id="inputText" rows="3" placeholder="Yahan likho"></textarea>
-<select id="to"><option value="en">English</option><option value="hi">Hindi</option></select>
-<button onclick="translateText()">Translate Karo</button>
-<textarea id="outputText" rows="3" placeholder="Anuvad yahan aayega"></textarea>
-<button onclick="speakOutput()">🔊 Bol ke Sunao</button>
-</div>
-<script>
-async function translateText(){
-let t=document.getElementById('inputText').value;
-let f=document.getElementById('from').value;
-let to=document.getElementById('to').value;
-document.getElementById('outputText').value='Translating...';
-let r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${f}|${to}`);
-let d=await r.json();
-document.getElementById('outputText').value=d.responseData.translatedText;
-}
-function speakOutput(){speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById('outputText').value))}
-</script>
-</body>
-</html>
+<body class="text-slate-800 pb-12">
+<header class="sticky top-0 z-30 bg-white/90 border-b">
+<div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">भा</div>
+<div><h1 class="font-bold text-lg">Bhasha Setu <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100">All + Aadivasi</span></h1>
+<p class="text-xs text-slate-500">Text • Live Baatcheet</p></div></div>
+<nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+<button onclick="switchTab('text')" id="tab-text" class="tab-btn flex-1 px-3 py-2 rounded-lg text-sm font-bold bg-white text-indigo-700">✍️ Text Translate</button>
+<button onclick="switchTab('live')" id="tab-live" class="tab-btn flex-1 px-3 py-2 rounded-lg text-sm font-bold text-slate-600">🎙️ Live Baatcheet</button>
+</nav></div></header>
+<main class="max-w-5xl mx-auto px-4 pt-6">
+<section id="view-text" class="space-y-6">
+<div class="glass-card rounded-2xl p-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center mb-4">
+<div><label class="text-xs font-bold">Aapki Bhasha (From)</label>
+<select id="srcLang" class="w-full rounded-xl border px-3 py-2.5 font-bold"></select></div>
+<button onclick="swapLanguages()" class="mx-auto w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 border">⇄</button>
+<div><label class="text-xs font-bold">Anuvaad Bhasha (To)</label>
+<select id="tgtLang" class="w-full rounded-xl border px-3 py-2.5 font-bold"></select></div></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="rounded-xl border bg-slate-50 p-3.5 min-h-[190px]">
+<textarea id="srcText" rows="4" placeholder="Yahan likhein... Jaise: Johar! Aap kaise hain?" class="w-full bg-transparent resize-none text-lg focus:outline-none"></textarea>
+<div class="flex justify-between pt-3 border-t mt-2">
+<div class="flex gap-2">
+<button id="srcMicBtn" onclick="startDictation('srcText','srcLang','srcMicBtn')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold border">🎤 Bol Kar Likhein</button>
+<button onclick="speakText('srcText','srcLang')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 text-xs font-bold">🔊 Sunein</button></div>
+<button onclick="clearText()" class="text-xs text-slate-400">Clear</button></div></div>
+<div class="rounded-xl border bg-indigo-50 p-3.5 min-h-[190px]">
+<div id="tgtOutput" class="text-lg font-bold min-h-[84px]"><span class="text-slate-400 font-normal text-sm">Anuvaad yahan dikhega...</span></div>
+<div id="tgtPronunciation" class="mt-2 text-xs font-medium text-indigo-700 bg-indigo-100 px-2.5 py-1.5 rounded-lg hidden"></div>
+<div class="flex justify-between pt-3 border-t mt-2">
+<div class="flex gap-2">
+<button onclick="speakOutput()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">🔊 Sunein</button>
+<button onclick="copyOutput()" id="copyBtn" class="px-3 py-1.5 rounded-lg bg-white text-xs font-bold border">📋 Copy</button></div>
+<span id="statusBadge" class="text-[11px] text-slate-400">Ready</span></div></div></div>
+<div class="mt-4 flex justify-end"><button onclick="handleTranslate()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold">✨ Translate Karein</button></div></div>
