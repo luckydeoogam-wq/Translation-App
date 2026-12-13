@@ -1,150 +1,33 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bhasha Setu - Aadivasi + Live</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-body{font-family:Arial,sans-serif;background:#f0f4ff;min-height:100vh}
-.glass-card{background:#fff;border:1px solid #e2e8f0;box-shadow:0 12px 32px -8px rgba(0,0,0,.08)}
-.mic-active{animation:pulse 1.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 14px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhasha Setu</title>
+<style>body{font-family:Arial;background:#f0f4ff;text-align:center;margin:0}header{background:#fff;padding:15px}h2{margin:0}.box{background:#fff;margin:12px;padding:15px;border-radius:15px;text-align:left}select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{width:100%;padding:13px;border:0;border-radius:10px;background:#1a73e8;color:#fff;margin-top:6px;font-weight:bold}.phrase{width:auto;background:#fff3cd;color:#000;border:1px solid #ddd;padding:8px;margin:3px}</style>
 </head>
-<body class="text-slate-800 pb-12">
-<header class="sticky top-0 z-30 bg-white/90 border-b">
-<div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-<div class="flex items-center gap-2.5">
-<div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">भा</div>
-<div><h1 class="font-bold text-lg">Bhasha Setu <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100">All + Aadivasi</span></h1>
-<p class="text-xs text-slate-500">Text • Live Baatcheet</p></div></div>
-<nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
-<button onclick="switchTab('text')" id="tab-text" class="tab-btn flex-1 px-3 py-2 rounded-lg text-sm font-bold bg-white text-indigo-700">✍️ Text Translate</button>
-<button onclick="switchTab('live')" id="tab-live" class="tab-btn flex-1 px-3 py-2 rounded-lg text-sm font-bold text-slate-600">🎙️ Live Baatcheet</button>
-</nav></div></header>
-<main class="max-w-5xl mx-auto px-4 pt-6">
-<section id="view-text" class="space-y-6">
-<div class="glass-card rounded-2xl p-4">
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center mb-4">
-<div><label class="text-xs font-bold">Aapki Bhasha (From)</label>
-<select id="srcLang" class="w-full rounded-xl border px-3 py-2.5 font-bold"></select></div>
-<button onclick="swapLanguages()" class="mx-auto w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 border">⇄</button>
-<div><label class="text-xs font-bold">Anuvaad Bhasha (To)</label>
-<select id="tgtLang" class="w-full rounded-xl border px-3 py-2.5 font-bold"></select></div></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="rounded-xl border bg-slate-50 p-3.5 min-h-[190px]">
-<textarea id="srcText" rows="4" placeholder="Yahan likhein... Jaise: Johar! Aap kaise hain?" class="w-full bg-transparent resize-none text-lg focus:outline-none"></textarea>
-<div class="flex justify-between pt-3 border-t mt-2">
-<div class="flex gap-2">
-<button id="srcMicBtn" onclick="startDictation('srcText','srcLang','srcMicBtn')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold border">🎤 Bol Kar Likhein</button>
-<button onclick="speakText('srcText','srcLang')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 text-xs font-bold">🔊 Sunein</button></div>
-<button onclick="clearText()" class="text-xs text-slate-400">Clear</button></div></div>
-<div class="rounded-xl border bg-indigo-50 p-3.5 min-h-[190px]">
-<div id="tgtOutput" class="text-lg font-bold min-h-[84px]"><span class="text-slate-400 font-normal text-sm">Anuvaad yahan dikhega...</span></div>
-<div id="tgtPronunciation" class="mt-2 text-xs font-medium text-indigo-700 bg-indigo-100 px-2.5 py-1.5 rounded-lg hidden"></div>
-<div class="flex justify-between pt-3 border-t mt-2">
-<div class="flex gap-2">
-<button onclick="speakOutput()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">🔊 Sunein</button>
-<button onclick="copyOutput()" id="copyBtn" class="px-3 py-1.5 rounded-lg bg-white text-xs font-bold border">📋 Copy</button></div>
-<span id="statusBadge" class="text-[11px] text-slate-400">Ready</span></div></div></div>
-<div class="mt-4 flex justify-end"><button onclick="handleTranslate()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold">✨ Translate Karein</button></div></div>
-<div class="glass-card rounded-2xl p-4">
-<div class="flex flex-wrap justify-between gap-2 mb-3">
-<h2 class="font-bold text-sm">⚡ Rozmarra Ke Vakya</h2>
-<div class="flex gap-1.5">
-<button onclick="renderPhrases('aadivasi')" id="pcat-aadivasi" class="phrase-tab px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white">🌿 Aadivasi</button>
-<button onclick="renderPhrases('daily')" id="pcat-daily" class="phrase-tab px-3 py-1 rounded-full text-xs font-bold bg-slate-100">💬 Daily</button>
-<button onclick="renderPhrases('travel')" id="pcat-travel" class="phrase-tab px-3 py-1 rounded-full text-xs font-bold bg-slate-100">🚌 Safar</button>
-</div></div>
-<div id="phrasesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div></div>
-<div class="glass-card rounded-2xl p-4">
-<div class="flex justify-between mb-3"><h2 class="font-bold text-sm">🕒 History</h2>
-<button onclick="clearHistory()" class="text-xs text-rose-500">Saaf Karein</button></div>
-<div id="historyList" class="space-y-2 text-sm"><p class="text-xs text-slate-400">Abhi koi history nahi hai.</p></div></div>
-</section>
-<section id="view-live" class="hidden space-y-5">
-<div class="glass-card rounded-2xl p-4">
-<h2 class="font-bold text-base">🎙️ Aamne-Saamne Live Baatcheet</h2>
-<p class="text-xs text-slate-500 mb-4">Aap apni bhasha me bolein - samne wale ko unki bhasha me sunai dega!</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50 p-4">
-<div class="flex justify-between mb-2"><span class="text-xs font-bold bg-emerald-200 px-2 py-0.5 rounded-full">👤 Samne Wala (B)</span>
-<select id="liveLangB" class="rounded-lg border px-2 py-1.5 text-xs font-bold"></select></div>
-<div class="bg-white rounded-xl p-3 min-h-[110px] border mb-3">
-<p id="liveTextB" class="text-lg font-bold">Unka jawab yahan dikhega...</p>
-<p id="livePronB" class="text-xs text-emerald-700 mt-1 hidden"></p></div>
-<div class="flex gap-2"><button id="liveMicB" onclick="liveSpeak('B')" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm">🎤 Samne Wala Bolega</button>
-<button onclick="replayLive('B')" class="py-3 px-3.5 rounded-xl bg-white border">🔊</button></div></div>
-<div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50 p-4">
-<div class="flex justify-between mb-2"><span class="text-xs font-bold bg-indigo-200 px-2 py-0.5 rounded-full">🙋 Aap (A)</span>
-<select id="liveLangA" class="rounded-lg border px-2 py-1.5 text-xs font-bold"></select></div>
-<div class="bg-white rounded-xl p-3 min-h-[110px] border mb-3">
-<p id="liveTextA" class="text-lg font-bold">Neeche button daba kar bolein...</p>
-<p id="livePronA" class="text-xs text-indigo-700 mt-1 hidden"></p></div>
-<div class="flex gap-2"><button id="liveMicA" onclick="liveSpeak('A')" class="flex-1 py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">🎤 Main Bolunga</button>
-<button onclick="replayLive('A')" class="py-3 px-3.5 rounded-xl bg-white border">🔊</button></div></div></div>
-<div class="mt-4 pt-4 border-t flex flex-col sm:flex-row gap-2">
-<input id="liveFallbackInput" type="text" placeholder="Mic na chale to yahan likh kar bolwayein..." class="flex-1 rounded-xl border px-3 py-2 text-sm" />
-<div class="flex gap-2"><button onclick="sendLiveFallback('A')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">A → B</button>
-<button onclick="sendLiveFallback('B')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">B → A</button></div></div></div>
-<div class="glass-card rounded-2xl p-4"><h3 class="font-bold text-sm mb-3">💬 Live Record</h3>
-<div id="liveChatLog" class="space-y-2 max-h-72 overflow-y-auto"><p class="text-xs text-slate-400">Mic dabaa kar baatcheet shuru karein...</p></div></div>
-</section>
-</main>
+<body>
+<header><h2>🌍 BHASHA SETU</h2><p>All + Aadivasi | Text • Live</p></header>
+<div class="box">
+<label>Aapki Bhasha</label><select id="from"></select>
+<textarea id="inTxt" rows="3" placeholder="Yahan likho - Aapka kya nam hai"></textarea>
+<label>Anuvaad Bhasha</label><select id="to"></select>
+<button onclick="go()">✨ Translate Karein</button>
+<textarea id="outTxt" rows="3" placeholder="Anuvaad yahan aayega"></textarea>
+<button onclick="speakOut()">🔊 Bol ke Sunao</button>
+<p><b>🌿 Try Karo:</b></p>
+<button class="phrase" onclick="q('Johar! Aap kaise hain?')">Johar! Aap kaise hain?</button>
+<button class="phrase" onclick="q('Aapka kya nam hai')">Aapka kya nam hai</button>
+<button class="phrase" onclick="q('Pani dijiye')">Pani dijiye</button>
+</div>
 <script>
-const LANGUAGES=[
-{code:'sat',name:'Santhali (संताली)',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'hoc',name:'Ho (हो)',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'unr',name:'Mundari (मुंडारी)',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'kru',name:'Kurukh / Oraon',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'nag',name:'Nagpuri / Sadri',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'khr',name:'Khortha',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'kur',name:'Kurmali',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'kha',name:'Kharia',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'gon',name:'Gondi',group:'Aadivasi',speech:'hi-IN',apiCode:'hi',tribal:true},
-{code:'hi',name:'Hindi (हिन्दी)',group:'Indian',speech:'hi-IN',apiCode:'hi'},
-{code:'en',name:'English',group:'Indian',speech:'en-IN',apiCode:'en'},
-{code:'bn',name:'Bengali',group:'Indian',speech:'bn-IN',apiCode:'bn'},
-{code:'or',name:'Odia (ଓଡ଼ିଆ)',group:'Indian',speech:'or-IN',apiCode:'or'},
-{code:'bho',name:'Bhojpuri',group:'Indian',speech:'hi-IN',apiCode:'bho'},
-{code:'mr',name:'Marathi',group:'Indian',speech:'mr-IN',apiCode:'mr'},
-{code:'ta',name:'Tamil',group:'Indian',speech:'ta-IN',apiCode:'ta'},
-{code:'te',name:'Telugu',group:'Indian',speech:'te-IN',apiCode:'te'}
-];
-const TRIBAL=[
-{hi:"जोहार! आप कैसे हैं?",en:"Johar! How are you?",sat:{text:"जोहार! आम चेद् लेका मेनामा?",pron:"Johar! Aam ched leka menama?"},hoc:{text:"जोहार! आम चिलका मेनामा?",pron:"Johar! Aam chilka menama?"},unr:{text:"जोहार! आम चिलका मेनाया?",pron:"Johar! Aam chilka menaya?"},kru:{text:"जोहार! नीन एकासे रअदय?",pron:"Johar! Neen ekase raaday?"},nag:{text:"जोहार! रउरे कइसन अही?",pron:"Johar! Raure kaisan ahi?"},khr:{text:"जोहार! तोय कइसन ही?",pron:"Johar! Toy kaisan hi?"},kur:{text:"जोहार! तोय केसन आहीस?",pron:"Johar! Toy kesan aahis?"},kha:{text:"जोहार! आम इकड़ मेनाम?",pron:"Johar! Aam ikad menam?"},gon:{text:"सेवा जोहार! निमा बहान आंदिर?",pron:"Seva Johar! Nima bahan aandir?"}},
-{hi:"मैं ठीक हूँ, धन्यवाद।",en:"I am fine, thank you.",sat:{text:"इञ् नापाय गे मेनाञा, जोहार।",pron:"Inj napay ge menanja"},hoc:{text:"अञ् बुगिन गे मेनाञा, जोहार।",pron:"Anj bugin ge menanja"},unr:{text:"अञ् बुगिन गे मेनाञा, जोहार।",pron:"Anj bugin ge menanja"},nag:{text:"मोंय बेस अहीं, धन्यवाद।",pron:"Moy bes ahin"},khr:{text:"हाम बेस ही, धन्यवाद।",pron:"Haam bes hi"},kur:{text:"हाम बेस आही, धन्यवाद।",pron:"Haam bes aahi"},gon:{text:"नन्ना बेस आंदान, जोहार।",pron:"Nanna bes aandaan"}},
-{hi:"आपका नाम क्या है?",en:"What is your name?",sat:{text:"आमाक् ञुतुम दो चेद् काना?",pron:"Aamak nyutum do ched kana?"},hoc:{text:"आमाः नुतुम चनाः तना?",pron:"Aamah nutum chanah tana?"},unr:{text:"आमाः नुतुम चना तना?",pron:"Aamah nutum chana tana?"},nag:{text:"राउर नाव का हके?",pron:"Raur naav ka hake?"},khr:{text:"तोर नाम की लागे?",pron:"Tor naam ki laage?"},kur:{text:"तोर नाम किना हके?",pron:"Tor naam kina hake?"}},
-{hi:"पानी दीजिए।",en:"Please give water.",sat:{text:"दाक् इमाञ मे।",pron:"Daak imanj me."},hoc:{text:"दाः इमाञ मे।",pron:"Daah imanj me."},unr:{text:"दाः ओमाञ मे।",pron:"Daah omanj me."},nag:{text:"पानी देऊ।",pron:"Paani deu."},khr:{text:"पानी दे।",pron:"Paani de."},gon:{text:"येर सिम।",pron:"Yer sim."}},
-{hi:"खाना खा लिए?",en:"Have you eaten food?",sat:{text:"दाका जोम केदाम?",pron:"Daka jom kedam?"},hoc:{text:"मंडी जोम केदाम?",pron:"Mandi jom kedam?"},unr:{text:"मंडी जोम केदाम?",pron:"Mandi jom kedam?"},nag:{text:"भात खाय लेली?",pron:"Bhaat khaay leli?"},gon:{text:"गाटो तिंतीर?",pron:"Gaato tintir?"}},
-{hi:"मुझे मदद चाहिए।",en:"I need help.",sat:{text:"इञ् गोड़ोञ् खोजोक् काना।",pron:"Inj godonj khojok kana."},hoc:{text:"अञ् देंगाञ् नमे तना।",pron:"Anj denganj name tana."},nag:{text:"मोके मदद चाही।",pron:"Moke madad chaahi."},gon:{text:"नाकु मदद कावाले।",pron:"Naaku madad kaavaale."}},
-{hi:"फिर मिलेंगे।",en:"See you again.",sat:{text:"आरो बोन् ञापामोआ।",pron:"Aaro bon nyapamoa."},hoc:{text:"ओड़ोः बु ञपमोआ।",pron:"Odoh bu nyapamoa."},nag:{text:"फिन भेंट होवी।",pron:"Phin bhent hovi."},gon:{text:"मरला कलुसकामो।",pron:"Marla kaluskaamo."}}
-];
-const QUICK={aadivasi:["जोहार! आप कैसे हैं?","मैं ठीक हूँ, धन्यवाद।","आपका नाम क्या है?","पानी दीजिए।","खाना खा लिए?","मुझे मदद चाहिए।"],daily:["नमस्ते, आप कैसे हैं?","मुझे यह समझ नहीं आया।","कृपया धीरे बोलिए।","मुझे मदद चाहिए।","बहुत-बहुत धन्यवाद।","फिर मिलेंगे।"],travel:["यह रास्ता कहाँ जाता है?","बाज़ार कितनी दूर है?","इसका दाम कितना है?","मुझे काम की तलाश है।","अस्पताल कहाँ है?","यहाँ रुकिए।"]};
-function populateSelect(el,def){el.innerHTML
-let lastTranslatedText='';
-async function handleTranslate(){const text=document.getElementById('srcText').value.trim();if(!text)return;const from=srcLangEl.value,to=tgtLangEl.value;document.getElementById('statusBadge').textContent='Translating...';const res=await translateText(text,from,to);lastTranslatedText=res.text;document.getElementById('tgtOutput').textContent=res.text;const p=document.getElementById('tgtPronunciation');if(res.pron){p.textContent='🗣️ Uchcharan: '+res.pron;p.classList.remove('hidden')}else{p.classList.add('hidden')}document.getElementById('statusBadge').textContent='Done ✓';saveHistory(text,res.text,from,to)}
-let typingTimer;document.getElementById('srcText').addEventListener('input',()=>{clearTimeout(typingTimer);typingTimer=setTimeout(handleTranslate,650)});
-function swapLanguages(){const t=srcLangEl.value;srcLangEl.value=tgtLangEl.value;tgtLangEl.value=t;if(lastTranslatedText){document.getElementById('srcText').value=lastTranslatedText;handleTranslate()}}
-function clearText(){document.getElementById('srcText').value='';document.getElementById('tgtOutput').innerHTML='<span class="text-slate-400 text-sm">Anuvaad yahan dikhega...</span>';document.getElementById('tgtPronunciation').classList.add('hidden');lastTranslatedText=''}
-function copyOutput(){if(!lastTranslatedText)return;navigator.clipboard.writeText(lastTranslatedText);const b=document.getElementById('copyBtn');b.textContent='✓ Copied!';setTimeout(()=>b.textContent='📋 Copy',1500)}
-function speakString(text,code){if(!text||!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const l=LANGUAGES.find(x=>x.code===code);const u=new SpeechSynthesisUtterance(text);u.lang=l?l.speech:'hi-IN';u.rate=0.95;window.speechSynthesis.speak(u)}
-function speakText(a,b){speakString(document.getElementById(a).value,document.getElementById(b).value)}
-function speakOutput(){speakString(lastTranslatedText,tgtLangEl.value)}
-function startDictation(tid,lsid,bid,cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Mic ke liye Chrome use karein');return}const rec=new SR();const code=document.getElementById(lsid).value;const l=LANGUAGES.find(x=>x.code===code);rec.lang=l?l.speech:'hi-IN';rec.interimResults=false;const btn=document.getElementById(bid);const orig=btn.innerHTML;btn.classList.add('mic-active');btn.innerHTML='🔴 Sun raha hoon...';rec.onresult=(e)=>{const tr=e.results[0][0].transcript;if(tid)document.getElementById(tid).value=tr;if(cb)cb(tr);else handleTranslate()};rec.onerror=()=>{btn.classList.remove('mic-active');btn.innerHTML=orig};rec.onend=()=>{btn.classList.remove('mic-active');btn.innerHTML=orig};rec.start()}
-function renderPhrases(cat){document.querySelectorAll('.phrase-tab').forEach(b=>{b.classList.remove('bg-amber-500','text-white');b.classList.add('bg-slate-100')});const ab=document.getElementById('pcat-'+cat);ab.classList.remove('bg-slate-100');ab.classList.add('bg-amber-500','text-white');const g=document.getElementById('phrasesGrid');g.innerHTML='';QUICK[cat].forEach(ph=>{const btn=document.createElement('button');btn.className='text-left p-2.5 rounded-xl border hover:border-indigo-300 hover:bg-indigo-50 text-sm font-medium flex justify-between gap-2';btn.innerHTML='<span>'+ph+'</span><span class="text-indigo-500 font-bold">→</span>';btn.onclick=()=>{srcLangEl.value='hi';document.getElementById('srcText').value=ph;handleTranslate()};g.appendChild(btn)})}
-function saveHistory(s,t,f,to){let h=JSON.parse(localStorage.getItem('bhasha_history')||'[]');h.unshift({src:s,tgt:t,from:f,to:to});h=h.slice(0,8);localStorage.setItem('bhasha_history',JSON.stringify(h));renderHistory()}
-function renderHistory(){const h=JSON.parse(localStorage.getItem('bhasha_history')||'[]');const list=document.getElementById('historyList');if(!h.length){list.innerHTML='<p class="text-xs text-slate-400">Abhi tak koi history nahi hai.</p>';return}list.innerHTML=h.map(i=>'<div class="p-2.5 rounded-xl bg-slate-50 border flex justify-between gap-2"><div><span class="text-xs font-bold text-indigo-600">'+i.from+' → '+i.to+'</span><p class="text-xs text-slate-500">'+i.src+'</p><p class="text-sm font-bold">'+i.tgt+'</p></div><button onclick="speakString(\''+i.tgt.replace(/'/g,"\\'")+'\',\''+i.to+'\')" class="px-2.5 py-1 rounded-lg bg-white border text-xs font-bold">🔊</button></div>').join('')}
-function clearHistory(){localStorage.removeItem('bhasha_history');renderHistory()}
-let lastLiveA='',lastLiveB='';
-async function processLiveUtterance(sp,spoken){const isA=sp==='A';const from=isA?liveLangAEl.value:liveLangBEl.value;const to=isA?liveLangBEl.value:liveLangAEl.value;if(isA){document.getElementById('liveTextA').textContent='"'+spoken+'"';document.getElementById('liveTextB').textContent='Anuvaad ho raha hai...'}else{document.getElementById('liveTextB').textContent='"'+spoken+'"';document.getElementById('liveTextA').textContent='Anuvaad ho raha hai...'}const res=await translateText(spoken,from,to);if(isA){lastLiveB=res.text;document.getElementById('liveTextB').textContent=res.text;const p=document.getElementById('livePronB');if(res.pron){p.textContent='🗣️ '+res.pron;p.classList.remove('hidden')}else p.classList.add('hidden')}else{lastLiveA=res.text;document.getElementById('liveTextA').textContent=res.text;const p=document.getElementById('livePronA');if(res.pron){p.textContent='🗣️ '+res.pron;p.classList.remove('hidden')}else p.classList.add('hidden')}speakString(res.text,to);addLiveLog(sp,spoken,res.text,to)}
-function liveSpeak(sp){const sid=sp==='A'?'liveLangA':'liveLangB';const bid=sp==='A'?'liveMicA':'liveMicB';startDictation(null,sid,bid,(tr)=>{processLiveUtterance(sp,tr)})}
-function sendLiveFallback(sp){const inp=document.getElementById('liveFallbackInput');const v=inp.value.trim();if(!v)return;inp.value='';processLiveUtterance(sp,v)}
-function replayLive(sp){if(sp==='A'&&lastLiveA)speakString(lastLiveA,liveLangAEl.value);if(sp==='B'&&lastLiveB)speakString(lastLiveB,liveLangBEl.value)}
-function addLiveLog(sp,orig,tr,toCode){const log=document.getElementById('liveChatLog');if(log.querySelector('p.text-slate-400'))log.innerHTML='';const d=document.createElement('div');const isA=sp==='A';d.className='p-3 rounded-xl border '+(isA?'bg-indigo-50 border-indigo-200 ml-4':'bg-emerald-50 border-emerald-200 mr-4')+' flex justify-between gap-2';d.innerHTML='<div><span class="text-[11px] font-bold '+(isA?'text-indigo-700':'text-emerald-700')+'">'+(isA?'🙋 Aap Bole':'👤 Samne Wala Bola')+'</span><p class="text-xs text-slate-500">'+orig+'</p><p class="text-sm font-bold mt-0.5">'+tr+'</p></div><button onclick="speakString(\''+tr.replace(/'/g,"\\'")+'\',\''+toCode+'\')" class="px-2.5 py-1.5 rounded-lg bg-white border text-xs font-bold">🔊 Sunein</button>';log.prepend(d)}
-function switchTab(tab){['text','live'].forEach(t=>{document.getElementById('view-'+t).classList.toggle('hidden',t!==tab);const b=document.getElementById('tab-'+t);if(t===tab){b.classList.add('bg-white','text-indigo-700');b.classList.remove('text-slate-600')}else{b.classList.remove('bg-white','text-indigo-700');b.classList.add('text-slate-600')}})}
-renderPhrases('aadivasi');renderHistory();
+var langs=[["sat","Santali - Aadivasi"],["hoc","Ho - Aadivasi"],["unr","Mundari - Aadivasi"],["nag","Nagpuri"],["hi","Hindi"],["en","English"],["bn","Bengali"],["or","Odia"]];
+var dict={"Johar! Aap kaise hain?|sat":"Johar! Aam ched leka menama?","Johar! Aap kaise hain?|hoc":"Johar! Aam chilka menama?","Aapka kya nam hai|sat":"Aamak nyutum do ched kana?","Pani dijiye|sat":"Daak imanj me."};
+function fill(id,def){var s=document.getElementById(id);var h="";for(var i=0;i<langs.length;i++){h+="<option value='"+langs[i][0]+"'"+(langs[i][0]==def?" selected":"")+">"+langs[i][1]+"</option>"}s.innerHTML=h}
+fill("from","hi");fill("to","sat");
+function q(t){document.getElementById("inTxt").value=t;go()}
+async function go(){var t=document.getElementById("inTxt").value;var f=document.getElementById("from").value;var to=document.getElementById("to").value;document.getElementById("outTxt").value="Translating...";var key=t.trim()+"|"+to;if(dict[key]){document.getElementById("outTxt").value=dict[key];return}try{var ff=f;if(ff=="sat"||ff=="hoc"||ff=="unr"||ff=="nag")ff="hi";var tt=to;if(tt=="sat"||tt=="hoc"||tt=="unr"||tt=="nag")tt="hi";var r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+ff+"&tl="+tt+"&dt=t&q="+encodeURIComponent(t));var d=await r.json();var out="";for(var i=0;i<d[0].length;i++)out+=d[0][i][0];document.getElementById("outTxt").value=out}catch(e){document.getElementById("outTxt").value=t}}
+function speakOut(){var u=new SpeechSynthesisUtterance(document.getElementById("outTxt").value);u.lang="hi-IN";speechSynthesis.speak(u)}
 </script>
 </body>
 </html>
